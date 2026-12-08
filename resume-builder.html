@@ -789,8 +789,9 @@
     ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #7dd3fc; }
 </style>
+  <link rel="stylesheet" href="site-navigation.css">
 </head>
-<body class="config-panel">
+<body class="config-panel resume-studio">
 
 <div id="toast" class="toast-notification">
     <strong>✓ Saved successfully!</strong>
@@ -806,10 +807,19 @@
     </div>
 </div>
 
-<nav class="navbar fixed-top bg-dark border-bottom border-secondary">
+<nav class="site-nav" aria-label="Site navigation">
+  <a class="site-brand" href="index.html">Bot Craft Labs</a>
+  <div class="site-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="resume-builder.html" aria-current="page">Resume Builder</a>
+    <a href="linkedin-qa.html">LinkedIn Q&amp;A</a>
+  </div>
+</nav>
+<nav aria-label="Resume editor tools" class="navbar fixed-top bg-dark border-bottom border-secondary">
     <div class="container-fluid px-4">
         <span class="navbar-brand text-info fw-800 tracking-wider">✨ BOT CRAFT STUDIO</span>
-        <div class="d-flex gap-2 align-items-center">
+        <div class="d-flex flex-wrap gap-2 align-items-center">
             <div class="stat-badge"><span class="dot"></span> Auto-Save On</div>
             <button class="btn glass-btn text-info px-4 fw-bold" onclick="openGallery()">CHOOSE DESIGN</button>
             <button class="btn glass-btn" onclick="exportJSON()" title="Export as JSON">💾 Save</button>
@@ -2211,7 +2221,11 @@
         updateAccent(data.accent || '#38bdf8');
     }
     
-    function exportPDF() { 
+    function exportPDF() {
+        if (typeof html2pdf !== 'function') {
+            showToast('PDF export could not load. Refresh the page and try again.');
+            return;
+        }
         showToast('Generating PDF...');
         document.querySelectorAll('.page-break-guide').forEach(g => g.style.display = 'none');
         const originalZoom = currentZoom;
@@ -2224,11 +2238,13 @@
             html2canvas: { scale: 2.2, useCORS: true }, 
             jsPDF: { unit: 'px', format: [794, 1123], orientation: 'portrait' }, 
             pagebreak: { mode: ['css', 'legacy'] } 
-        }).from(document.getElementById('resume-target')).save().then(() => {
+        }).from(document.getElementById('resume-target')).save()
+        .then(() => showToast('PDF downloaded successfully!'))
+        .catch(() => showToast('PDF export failed. Please try again.'))
+        .finally(() => {
             document.querySelectorAll('.page-break-guide').forEach(g => g.style.display = 'block');
             currentZoom = originalZoom;
             applyZoom();
-            showToast('PDF downloaded successfully!');
         });
     }
     
