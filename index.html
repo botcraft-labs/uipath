@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="home">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -429,6 +429,7 @@
       .stat-num { font-size: 2.8rem; }
     }
   </style>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="site-navigation.css">
 </head>
 <body>
@@ -447,33 +448,33 @@
     <a href="resume-builder.html">Resume Builder</a>
     <a href="linkedin-qa.html">LinkedIn Q&amp;A</a>
   </div>
+  <button type="button" class="theme-toggle" aria-pressed="true" hidden>Dark mode</button>
 </nav>
 
-  <!-- HERO -->
   <header class="hero">
-    <span class="hero-tag">✦ Intelligent RPA Solutions</span>
-
-    <h1>Automate the<br><em>Future of Work</em></h1>
-
-    <p class="hero-sub">
-      Crafting enterprise-grade automation with UiPath, Power Automate &amp; Blueprint — so humans can focus on what matters.
-    </p>
-
-    <div class="hero-cta">
-      <a href="linkedin-qa.html" class="btn-primary-custom">Explore Q&amp;A &rarr;</a>
-      <a href="about.html" class="btn-ghost">Meet the Author</a>
-      <a href="about.html#projects" class="btn-ghost">View projects</a>
+    <div class="hero-copy">
+      <p class="hero-tag">UiPath automation portfolio</p>
+      <h1>Enterprise automation <em>with UiPath</em></h1>
+      <p class="hero-sub">I’m Chaitanya Doneparthi. I build automations for document processing, Orchestrator migration, and AI-assisted reconciliation.</p>
+      <div class="hero-cta">
+        <a href="about.html#projects" class="btn-primary-custom">View projects</a>
+        <a href="linkedin-qa.html" class="btn-ghost">Browse LinkedIn Q&amp;A</a>
+      </div>
     </div>
-
-    <div class="hero-badge">
-      <i class="bi bi-shield-check-fill"></i>
-      UiPath · Power Automate · Blueprint · AI Integration
-    </div>
-
-    <div class="scroll-cue" id="scrollCue"><i class="bi bi-chevron-down"></i></div>
+    <aside class="home-highlights" aria-label="Featured work and credential">
+      <a class="spotlight" href="about.html#chargeback-project">
+        <span>Featured project</span>
+        <strong>Chargeback reconciliation</strong>
+        <p>UiPath and .NET flag differences in CSV records. A UiPath Agent explains them for business review.</p>
+      </a>
+      <a class="spotlight" href="about.html#certifications">
+        <span>Featured credential</span>
+        <strong>UiPath Automation Developer Professional</strong>
+        <p>Issued March 2026 · Valid through March 2029</p>
+      </a>
+    </aside>
   </header>
 
-  <!-- WHAT I DO -->
   <section class="features-section" id="features">
     <div class="features-inner">
 
@@ -511,34 +512,6 @@
     </div>
   </section>
 
-  <!-- ACHIEVEMENTS -->
-  <section class="stats-section">
-    <div class="stats-inner">
-      <div class="stats-header" data-reveal>
-        <span class="section-label">// Achievements</span>
-        <h2 class="section-title">Results that speak.</h2>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-card" data-reveal style="transition-delay:0.1s">
-          <div class="stat-icon"><i class="bi bi-stack"></i></div>
-          <div class="stat-num">5</div>
-          <div class="stat-label">Featured projects</div>
-        </div>
-        <div class="stat-card" data-reveal style="transition-delay:0.2s">
-          <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
-          <div class="stat-num">300+</div>
-          <div class="stat-label">UiPath test cases</div>
-        </div>
-        <div class="stat-card" data-reveal style="transition-delay:0.3s">
-          <div class="stat-icon"><i class="bi bi-patch-check-fill"></i></div>
-          <div class="stat-num">3</div>
-          <div class="stat-label">Current UiPath professional credentials</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- FOOTER -->
   <footer>
     <div class="footer-socials">
@@ -555,11 +528,6 @@
     // ─── Back-to-top visibility
     window.addEventListener('scroll', () => {
       document.getElementById('backToTop').style.display = window.scrollY > 400 ? 'flex' : 'none';
-    });
-
-    // ─── Scroll cue
-    document.getElementById('scrollCue')?.addEventListener('click', () => {
-      document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
     });
 
     // ─── Back to top
