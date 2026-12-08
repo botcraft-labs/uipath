@@ -6,7 +6,6 @@
 <title>Bot Craft Resume Studio - Pro</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@700&family=Montserrat:wght@700&family=Fira+Code:wght@400;700&family=Poppins:wght@400;700&family=Lora:wght@400;700&family=Open+Sans:wght@400;700&display=swap');
     :root { 
@@ -148,6 +147,56 @@
         max-width: 794px;
     }
     
+    #print-resume { display: none; }
+
+    @media print {
+        @page { size: A4; margin: 12mm; }
+
+        html, body {
+            display: block !important;
+            width: auto !important;
+            height: auto !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            background: white !important;
+        }
+
+        body > :not(#print-resume) { display: none !important; }
+
+        #print-resume {
+            display: block !important;
+            width: 100% !important;
+            max-width: none !important;
+            min-height: 0 !important;
+            height: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            overflow: visible !important;
+            transform: none !important;
+            transition: none !important;
+            overflow-wrap: anywhere;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        #print-resume .resume-modern-header {
+            margin: 0 0 24px !important;
+            padding: 24px !important;
+            break-inside: avoid;
+        }
+        #print-resume .resume-sidebar {
+            grid-template-columns: minmax(0, 34%) minmax(0, 1fr) !important;
+            gap: 24px !important;
+        }
+        #print-resume .sec-item { break-inside: auto; page-break-inside: auto; }
+        #print-resume .section-header { break-after: avoid; }
+    }
+
     /* Updated Print Styles for Better Splitting */
     .sec-item {
         break-inside: avoid;
@@ -828,7 +877,7 @@
             <button class="btn glass-btn" onclick="document.getElementById('importInput').click()" title="Import JSON">📂 Load</button>
             <input type="file" id="importInput" style="display:none" accept=".json" onchange="importJSON(event)">
             <button class="btn glass-btn" onclick="resetForm()" title="Clear all data">🗑️ Reset</button>
-            <button class="btn glass-btn-primary px-4 fw-bold" onclick="exportPDF()">📄 Download PDF</button>
+            <button class="btn glass-btn-primary px-4 fw-bold" onclick="exportPDF()">📄 Save as PDF</button>
         </div>
     </div>
 </nav>
@@ -1139,7 +1188,7 @@
 </div>
 
 <div class="quick-action-bar">
-    <button class="quick-action-btn" onclick="exportPDF()" title="Download PDF">📄</button>
+    <button class="quick-action-btn" onclick="exportPDF()" title="Save as PDF">📄</button>
     <button class="quick-action-btn" onclick="exportJSON()" title="Save">💾</button>
     <button class="quick-action-btn" onclick="printResume()" title="Print">🖨️</button>
     <button class="quick-action-btn" onclick="openGallery()" title="Change Design">🎨</button>
@@ -1393,25 +1442,9 @@
     }
     
     function printResume() {
-        const printWindow = window.open('', '', 'width=800,height=600');
-        const content = document.getElementById('resume-target').innerHTML;
-        printWindow.document.write(`
-            <html>
-                <head>
-                    <title>Print Resume</title>
-                    <style>
-                        body { font-family: ${document.getElementById('fontFamily').value}; }
-                        .sec-item { break-inside: avoid; page-break-inside: avoid; }
-                        @media print { body { margin: 0; } }
-                    </style>
-                </head>
-                <body>${content}</body>
-            </html>
-        `);
-        printWindow.document.close();
-        printWindow.print();
+        exportPDF();
     }
-    
+
     function shareResume() {
         const data = collectData();
         const jsonStr = JSON.stringify(data);
@@ -1992,15 +2025,15 @@
         
         let pageNumberHTML = '';
         if (features.showPageNumbers) {
-            pageNumberHTML = `<div style="position: absolute; bottom: 20px; right: 20px; opacity: 0.5; font-size: 0.8rem;">Page 1</div>`;
+            pageNumberHTML = `<div class="resume-preview-page-number" style="position: absolute; bottom: 20px; right: 20px; opacity: 0.5; font-size: 0.8rem;">Page 1</div>`;
         }
         
         if (layoutStyle === 'sidebar') {
-            target.innerHTML = `<div style="display:grid; grid-template-columns: 280px 1fr; gap: 40px;"><div style="border-right:2px solid rgba(0,0,0,0.1); padding-right:25px">${header}</div><div>${sections}</div></div>${pageNumberHTML}`;
+            target.innerHTML = `<div class="resume-sidebar" style="display:grid; grid-template-columns: 280px 1fr; gap: 40px;"><div style="border-right:2px solid rgba(0,0,0,0.1); padding-right:25px">${header}</div><div>${sections}</div></div>${pageNumberHTML}`;
         } else if (layoutStyle === 'two') {
             target.innerHTML = `${header}<div style="display:grid; grid-template-columns: 1fr 1fr; gap: 30px;">${sections}</div>${pageNumberHTML}`;
         } else if(['modern','aura','midnight'].includes(currentStyle)) {
-            target.innerHTML = `<div style="background:${fCol}; color:white; margin:-50px -50px 45px -50px; padding:60px 50px; display:flex; gap:40px; align-items:center; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">${photo}<div style="flex:1;"><h1 style="margin:0; font-weight:900; font-size:${tSize}rem; color:white; line-height:1.1">${nameText}</h1>${contactInfo ? `<div style="opacity:0.9; font-size:${parseFloat(cSize)*0.95}rem; margin-top:8px">${contactInfo.replace(contactIcon, '').replace(phoneIcon, '').replace(locationIcon, '')}</div>` : ''}</div></div>${sections}${pageNumberHTML}`;
+            target.innerHTML = `<div class="resume-modern-header" style="background:${fCol}; color:white; margin:-50px -50px 45px -50px; padding:60px 50px; display:flex; gap:40px; align-items:center; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">${photo}<div style="flex:1;"><h1 style="margin:0; font-weight:900; font-size:${tSize}rem; color:white; line-height:1.1">${nameText}</h1>${contactInfo ? `<div style="opacity:0.9; font-size:${parseFloat(cSize)*0.95}rem; margin-top:8px">${contactInfo.replace(contactIcon, '').replace(phoneIcon, '').replace(locationIcon, '')}</div>` : ''}</div></div>${sections}${pageNumberHTML}`;
         } else {
             target.innerHTML = header + sections + pageNumberHTML;
         }
@@ -2223,33 +2256,25 @@
         updateAccent(data.accent || '#38bdf8');
     }
     
-    function exportPDF() {
-        if (typeof html2pdf !== 'function') {
-            showToast('PDF export could not load. Refresh the page and try again.');
-            return;
-        }
-        showToast('Generating PDF...');
-        document.querySelectorAll('.page-break-guide').forEach(g => g.style.display = 'none');
-        const originalZoom = currentZoom;
-        currentZoom = 1;
-        applyZoom();
-        
-        html2pdf().set({ 
-            margin: 0, 
-            filename: `resume_${document.getElementById('fn').value}_${document.getElementById('ln').value}.pdf`.replace(/\s+/g, '_'), 
-            html2canvas: { scale: 2.2, useCORS: true }, 
-            jsPDF: { unit: 'px', format: [794, 1123], orientation: 'portrait' }, 
-            pagebreak: { mode: ['css', 'legacy'] } 
-        }).from(document.getElementById('resume-target')).save()
-        .then(() => showToast('PDF downloaded successfully!'))
-        .catch(() => showToast('PDF export failed. Please try again.'))
-        .finally(() => {
-            document.querySelectorAll('.page-break-guide').forEach(g => g.style.display = 'block');
-            currentZoom = originalZoom;
-            applyZoom();
-        });
+    function preparePrintResume() {
+        document.getElementById('print-resume')?.remove();
+        const preview = document.getElementById('resume-target');
+        if (!preview || !preview.childElementCount) return;
+        const printable = preview.cloneNode(true);
+        printable.id = 'print-resume';
+        printable.querySelectorAll('.page-break-guide, .resume-preview-page-number').forEach(element => element.remove());
+        document.body.appendChild(printable);
     }
-    
+
+    window.addEventListener('beforeprint', preparePrintResume);
+    window.addEventListener('afterprint', () => document.getElementById('print-resume')?.remove());
+
+    function exportPDF() {
+        liveUpdate();
+        preparePrintResume();
+        window.print();
+    }
+
     function exportJSON() { 
         const data = collectData();
         const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
