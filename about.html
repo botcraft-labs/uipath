@@ -413,19 +413,21 @@
     .nav-links li:last-child { display: none; }
   }
 </style>
+  <link rel="stylesheet" href="site-navigation.css">
 </head>
 <body>
 
 <div id="cursor"></div>
 <div id="cursor-trail"></div>
 
-<nav>
-  <a class="nav-brand" href="index.html">🤖 Bot<span>&nbsp;Craft Labs</span></a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="resume-builder.html">Resume</a></li>
-    <li><a href="linkedin-qa.html">LinkedIn Q&A</a></li>
-  </ul>
+<nav class="site-nav" aria-label="Site navigation">
+  <a class="site-brand" href="index.html">Bot Craft Labs</a>
+  <div class="site-links">
+    <a href="index.html">Home</a>
+    <a href="about.html" aria-current="page">About</a>
+    <a href="resume-builder.html">Resume Builder</a>
+    <a href="linkedin-qa.html">LinkedIn Q&amp;A</a>
+  </div>
 </nav>
 
 <main>
@@ -439,29 +441,29 @@
         <div>
           <div class="hero-label">Senior Associate — Automation</div>
           <h1>Chaitanya<br><em>Doneparthi</em></h1>
-          <p class="hero-sub">5+ years building intelligent automation solutions with UiPath, Power Automate & AI-driven bots — bridging business logic and technical precision.</p>
+          <p class="hero-sub">Senior automation developer with 7+ years in IT. I build UiPath solutions for reconciliation, document processing, cloud migration, and enterprise applications.</p>
           <div class="hero-cta-row">
             <a href="#contact" class="btn-primary">Get in Touch</a>
-            <a href="#experience" class="btn-ghost">View Work</a>
+            <a href="#projects" class="btn-ghost">View Projects</a>
           </div>
           <div class="stats-row">
             <div class="stat-item">
-              <div class="stat-num">5<span>+</span></div>
-              <div class="stat-label">Years Exp.</div>
-            </div>
-            <div class="stat-item">
               <div class="stat-num">7<span>+</span></div>
-              <div class="stat-label">Certs</div>
+              <div class="stat-label">Years in IT</div>
             </div>
             <div class="stat-item">
-              <div class="stat-num">4</div>
+              <div class="stat-num">8</div>
+              <div class="stat-label">Credentials earned</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">3</div>
               <div class="stat-label">Employers</div>
             </div>
           </div>
         </div>
         <div class="hero-avatar-wrap">
           <div class="avatar-frame">
-           <img class="avatar-img" src="assets/profile.jpg">
+           <img class="avatar-img" src="assets/profile.jpg" alt="Chaitanya Doneparthi">
             <div class="avatar-tag">Accelirate Inc.</div>
           </div>
         </div>
@@ -531,10 +533,10 @@
       <h2>Professional <em>Experience</em></h2>
       <div class="exp-layout">
         <div class="exp-nav">
-          <a class="exp-nav-item active" data-target="e1" href="#">Accelirate '25</a>
-          <a class="exp-nav-item" data-target="e2" href="#">Accelirate '24</a>
-          <a class="exp-nav-item" data-target="e3" href="#">Sonata</a>
-          <a class="exp-nav-item" data-target="e4" href="#">Coforge</a>
+          <a class="exp-nav-item active" data-target="e1" href="#e1" aria-controls="e1" aria-current="true">Accelirate '25</a>
+          <a class="exp-nav-item" data-target="e2" href="#e2" aria-controls="e2">Accelirate '24</a>
+          <a class="exp-nav-item" data-target="e3" href="#e3" aria-controls="e3">Sonata</a>
+          <a class="exp-nav-item" data-target="e4" href="#e4" aria-controls="e4">Coforge</a>
         </div>
         <div class="exp-panel">
           <div class="exp-entry active" id="e1">
@@ -588,16 +590,55 @@
       <div class="section-eyebrow">Credentials</div>
       <h2>Certifications</h2>
       <div class="filter-row" id="filterRow">
-        <button class="filter-chip active" data-filter="All">All</button>
-        <button class="filter-chip" data-filter="UiPath">UiPath</button>
-        <button class="filter-chip" data-filter="Blueprint">Blueprint</button>
-        <button class="filter-chip" data-filter="Microsoft">Microsoft</button>
+        <button class="filter-chip active" aria-pressed="true" data-filter="All">All</button>
+        <button class="filter-chip" aria-pressed="false" data-filter="UiPath">UiPath</button>
+        <button class="filter-chip" aria-pressed="false" data-filter="Blueprint">Blueprint</button>
+        <button class="filter-chip" aria-pressed="false" data-filter="Microsoft">Microsoft</button>
       </div>
-      <div class="certs-grid" id="certsGrid"></div>
+      <div class="certs-grid" id="certsGrid" aria-live="polite"></div>
+      <p><a href="https://www.linkedin.com/in/chaitanya-d-409539139/">View credentials on LinkedIn</a></p>
     </div>
   </section>
 
   <!-- CONTACT -->
+  <section id="projects" aria-labelledby="projects-title">
+    <div class="container">
+      <h2 id="projects-title">Selected automation projects</h2>
+      <div class="project-grid">
+        <article class="project featured">
+          <p class="eyebrow">Agentic automation</p>
+          <h3>Chargeback reconciliation</h3>
+          <p>I automated CSV extraction and built a rule-based .NET comparison to flag discrepancies. A UiPath Agent used Batch Transform to explain the differences and recommend corrective actions. I built an HTML dashboard integrated with Action Center so the business team could review the results.</p>
+          <p class="tools">UiPath Agent Builder · C# · Batch Transform · Action Center</p>
+        </article>
+        <article class="project">
+          <p class="eyebrow">Cloud migration</p>
+          <h3>Orchestrator migration tool</h3>
+          <p>I built a UiPath tool that exports source configurations to Excel and migrates Orchestrator entities to Automation Cloud. Interactive forms guide the operator through the workflow, and the tool uses Orchestrator REST APIs to work with the source and target environments.</p>
+          <p class="tools">Orchestrator REST APIs · UiPath Forms · Automation Cloud</p>
+        </article>
+        <article class="project">
+          <p class="eyebrow">Document processing</p>
+          <h3>Vendor invoice automation</h3>
+          <p>I used OCR, document classification, and ML extractors to capture data from unstructured invoices. The automation validates invoice details against SAP Ariba, posts validated transactions to the ERP system, and sends email notifications for business approvals.</p>
+          <p class="tools">Document Understanding · SAP Ariba · OCR</p>
+        </article>
+        <article class="project">
+          <p class="eyebrow">Unattended automation</p>
+          <h3>Mainframe transaction processing</h3>
+          <p>I built a Dispatcher–Performer workflow that validates JSON transactions, queues them in Orchestrator, and navigates department-specific mainframe screens. It captures request numbers after submission and reports results in Excel.</p>
+          <p class="tools">REFramework · Orchestrator Queues · Mainframe</p>
+        </article>
+        <article class="project">
+          <p class="eyebrow">SAP automation</p>
+          <h3>Recurring payment processing</h3>
+          <p>I automated validation of SharePoint payment files, created recurring SAP payment entries, and reconciled results against SAP accrual data. The workflow captures exceptions and produces an updated Excel report for business review.</p>
+          <p class="tools">SAP GUI · SharePoint · Excel</p>
+        </article>
+            </div>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="container fade-in">
       <div class="contact-inner">
@@ -614,11 +655,11 @@
             </div>
             <span class="contact-link-arrow">→</span>
           </a>
-          <a class="contact-link" href="https://www.linkedin.com/in/chaitanya-doneparthi-409539139" target="_blank">
+          <a class="contact-link" href="https://www.linkedin.com/in/chaitanya-d-409539139/" target="_blank">
             <span class="contact-link-icon">in</span>
             <div>
               <div class="contact-link-label">LinkedIn</div>
-              <div class="contact-link-value">chaitanya-doneparthi-409539139</div>
+              <div class="contact-link-value">chaitanya-d-409539139</div>
             </div>
             <span class="contact-link-arrow">→</span>
           </a>
@@ -672,19 +713,24 @@
   document.querySelectorAll('.exp-nav-item').forEach(item => {
     item.addEventListener('click', e => {
       e.preventDefault();
-      document.querySelectorAll('.exp-nav-item').forEach(i => i.classList.remove('active'));
+      document.querySelectorAll('.exp-nav-item').forEach(i => {
+        i.classList.remove('active');
+        i.removeAttribute('aria-current');
+      });
       document.querySelectorAll('.exp-entry').forEach(i => i.classList.remove('active'));
       item.classList.add('active');
+      item.setAttribute('aria-current', 'true');
       document.getElementById(item.dataset.target).classList.add('active');
     });
   });
 
   // Certifications
   const certs = [
+    { name: "UiPath Certified Professional Automation Developer Professional", issued: "Mar 2026", expires: "Mar 2029", id: "177498877", category: "UiPath", status: "valid" },
     { name: "UiPath Certified Professional Test Automation Engineer", issued: "Mar 2025", expires: "Mar 2028", id: "137766777", category: "UiPath", status: "valid" },
     { name: "UiPath Certified Professional Specialized AI", issued: "Oct 2024", expires: "Oct 2027", id: "118990938", category: "UiPath", status: "valid" },
-    { name: "UiPath Specialized AI Associate", issued: "Oct 2024", expires: "Oct 2026", id: "117592886", category: "UiPath", status: "valid" },
-    { name: "UiPath Academy Test Automation Engineer", issued: "Jul 2024", expires: "Jul 2026", id: "110389095", category: "UiPath", status: "valid" },
+    { name: "UiPath Specialized AI Associate", issued: "Oct 2024", expires: "Oct 2026", id: "117592886", category: "UiPath", status: "expired" },
+    { name: "UiPath Academy Test Automation Engineer", issued: "Jul 2024", expires: "Jul 2026", id: "110389095", category: "UiPath", status: "expired" },
     { name: "Blueprint RPA Migration Specialist", issued: "Apr 2024", expires: "", id: "ifllqty2lg", category: "Blueprint", status: "lifetime" },
     { name: "UiPath Certified Professional Advanced RPA Developer (UiARD)", issued: "Oct 2023", expires: "", id: "84798323", category: "UiPath", status: "lifetime" },
     { name: "Microsoft Power Automate RPA Developer", issued: "May 2024", expires: "May 2025", id: "3256001FAAFF7992", category: "Microsoft", status: "expired" }
@@ -695,7 +741,7 @@
   function renderCerts(filter) {
     const filtered = filter === 'All' ? certs : certs.filter(c => c.category === filter);
     grid.innerHTML = filtered.map(c => {
-      const tagLabel = c.status === 'lifetime' ? 'No Expiry' : c.status === 'expired' ? 'Expired' : 'Valid';
+      const tagLabel = c.status === 'lifetime' ? 'Issued' : c.status === 'expired' ? 'Expired' : 'Valid';
       return `<div class="cert-tile">
         <span class="cert-expires ${c.status}">${tagLabel}</span>
         <div class="cert-logo"><span class="cert-logo-text">${c.category}</span></div>
@@ -721,8 +767,10 @@
 
   document.querySelectorAll('.filter-chip').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      document.querySelectorAll('.filter-chip').forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
       renderCerts(btn.dataset.filter);
     });
   });

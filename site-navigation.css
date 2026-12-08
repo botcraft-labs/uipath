@@ -1,0 +1,41 @@
+nav.site-nav {
+  position: sticky;
+  inset: 0 0 auto;
+  z-index: 1000;
+  height: auto;
+  min-height: 3.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .2rem 1.25rem;
+  padding: .55rem clamp(.8rem, 4vw, 3rem);
+  border-bottom: 1px solid #394348;
+  background: #11181b;
+  color: #f5f6f4;
+  font: 600 .9rem/1.35 system-ui, sans-serif;
+}
+
+.site-nav a { color: inherit; text-decoration: none; }
+.site-brand { font-size: 1.05rem; font-weight: 750; }
+.site-links { display: flex; flex-wrap: wrap; gap: .15rem .5rem; }
+.site-links a { padding: .45rem .55rem; border-radius: .35rem; }
+.site-links a:hover, .site-links a[aria-current="page"] { background: #cef58d; color: #172019; }
+:where(a, button, input, select):focus-visible { outline: 2px solid #6898fa; outline-offset: 3px; }
+section[id] { scroll-margin-top: 7rem; }
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.project-grid .project { padding: 1.25rem; border: 1px solid var(--border); border-radius: .75rem; }
+.project-grid .featured { grid-column: 1 / -1; }
+.project-grid .eyebrow, .project-grid .tools { color: var(--accent); font-size: .85rem; }
+.project-grid h3 { margin: .4rem 0 .65rem; }
+.project-grid .tools { margin-top: .75rem; }
+body.resume-studio { padding-top: 0; }
+.resume-studio > nav.navbar { position: static; height: auto; }
+.resume-studio #resume-wrapper { overflow: auto; }
+
+@media (max-width: 575px) {
+  nav.site-nav { align-items: flex-start; }
+  .site-links { width: 100%; gap: .1rem; }
+  .site-links a { padding-inline: .35rem; font-size: .79rem; }
+  .project-grid { grid-template-columns: minmax(0, 1fr); }
+}
