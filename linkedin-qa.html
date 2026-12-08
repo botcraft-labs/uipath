@@ -582,6 +582,7 @@ footer {
 </style>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="site-navigation.css">
+  <link rel="stylesheet" href="qa-categories.css">
 </head>
 <body>
 
@@ -623,10 +624,24 @@ footer {
 </header>
 
 <main>
+  <section class="category-browser" aria-labelledby="category-heading">
+    <div class="category-header">
+      <div>
+        <h2 id="category-heading">Explore by category</h2>
+        <p id="categorySelection" role="status">All categories</p>
+      </div>
+      <details id="categoryDirectory">
+        <summary>Browse all categories</summary>
+        <div class="category-drawer">
+          <label for="categorySearch">Find a category</label>
+          <input class="filter-search" id="categorySearch" type="search" placeholder="Search topics…" autocomplete="off">
+          <div class="category-list" id="categoryList"></div>
+        </div>
+      </details>
+    </div>
+    <div class="category-quick" id="categoryQuick"></div>
+  </section>
   <div class="filter-panel">
-    <select class="filter-select" id="categoryFilter" aria-label="Filter by category">
-      <option value="">All Categories</option>
-    </select>
     <div class="search-wrap">
       <i class="bi bi-search si"></i>
       <input type="text" class="filter-search" id="searchInput" aria-label="Search questions and answers" placeholder="Search questions, answers…">
@@ -700,7 +715,13 @@ footer {
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
   const searchInput = document.getElementById('searchInput');
-  const categoryFilter = document.getElementById('categoryFilter');
+  const categoryDirectory = document.getElementById('categoryDirectory');
+  const categorySearch = document.getElementById('categorySearch');
+  const categoryList = document.getElementById('categoryList');
+  const categoryQuick = document.getElementById('categoryQuick');
+  const categorySelection = document.getElementById('categorySelection');
+  let selectedCategory = '';
+  let categories = [];
   const exportCounterEl = document.getElementById('exportCounter');
 
   // Init export counter
@@ -815,7 +836,7 @@ footer {
 
   function applyFilters() {
     const term = searchInput.value.trim().toLowerCase();
-    const cat = categoryFilter.value;
+    const cat = selectedCategory;
     filteredData = allData.filter(r => {
       const matchCat = cat ? r.Category === cat : true;
       const matchTerm = term
@@ -833,12 +854,60 @@ footer {
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(applyFilters, 280);
   });
-  categoryFilter.addEventListener('change', applyFilters);
+  function categoryButton(name, count) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'category-choice';
+    button.dataset.category = name;
+    button.setAttribute('aria-pressed', String(name === selectedCategory));
+    const label = document.createElement('span');
+    label.textContent = name || 'All categories';
+    const total = document.createElement('span');
+    total.className = 'category-count';
+    total.textContent = count.toLocaleString();
+    button.append(label, total);
+    return button;
+  }
+
+  function drawDirectory() {
+    const query = categorySearch.value.trim().toLowerCase();
+    const matches = categories.filter(([name]) => name.toLowerCase().includes(query));
+    categoryList.replaceChildren(...matches.map(([name, count]) => categoryButton(name, count)));
+    if (!matches.length) {
+      const message = document.createElement('p');
+      message.textContent = 'No categories match your search.';
+      categoryList.append(message);
+    }
+  }
+
+  function selectCategory(name) {
+    selectedCategory = name;
+    categorySelection.textContent = name ? `Selected: ${name}` : 'All categories';
+    document.querySelectorAll('.category-choice').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.category === name));
+    });
+    applyFilters();
+  }
+
+  categorySearch.addEventListener('input', drawDirectory);
+  categoryDirectory.addEventListener('toggle', () => {
+    if (categoryDirectory.open) categorySearch.focus();
+  });
+  document.querySelector('.category-browser').addEventListener('click', event => {
+    const button = event.target.closest('.category-choice');
+    if (!button) return;
+    selectCategory(button.dataset.category);
+    if (categoryList.contains(button)) {
+      categoryDirectory.open = false;
+      categoryDirectory.querySelector('summary').focus();
+    }
+  });
 
   document.getElementById('resetBtn').addEventListener('click', () => {
     searchInput.value = '';
-    categoryFilter.value = '';
-    applyFilters();
+    categorySearch.value = '';
+    drawDirectory();
+    selectCategory('');
   });
 
   document.getElementById('shuffleBtn').addEventListener('click', () => {
@@ -890,16 +959,17 @@ footer {
 
       // Stats
       document.getElementById('totalStat').textContent = allData.length;
-      const cats = [...new Set(allData.map(r => (r.Category || '').trim()).filter(Boolean))];
-      document.getElementById('catStat').textContent = cats.length;
-
-      // Populate category dropdown
-      cats.sort((a,b) => a.localeCompare(b)).forEach(cat => {
-        const opt = document.createElement('option');
-        opt.value = cat;
-        opt.textContent = cat;
-        categoryFilter.appendChild(opt);
+      const counts = new Map();
+      allData.forEach(row => {
+        row.Category = (row.Category || '').trim();
+        if (row.Category) counts.set(row.Category, (counts.get(row.Category) || 0) + 1);
       });
+      categories = [...counts].sort(([a], [b]) => a.localeCompare(b));
+      document.getElementById('catStat').textContent = categories.length;
+      const popular = [...categories].sort((a, b) => b[1] - a[1]).slice(0, 5);
+      categoryQuick.replaceChildren(categoryButton('', allData.length),
+        ...popular.map(([name, count]) => categoryButton(name, count)));
+      drawDirectory();
 
       renderCards(filteredData);
     },
