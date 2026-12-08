@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="about">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,7 +34,7 @@
     font-family: var(--font-body);
     font-size: 16px;
     line-height: 1.7;
-    cursor: none;
+    cursor: auto;
     overflow-x: hidden;
   }
 
@@ -153,7 +153,7 @@
     letter-spacing: 0.06em; text-transform: uppercase;
     color: var(--bg); background: var(--accent);
     border: none; padding: 0.8rem 1.8rem;
-    text-decoration: none; cursor: none;
+    text-decoration: none; cursor: auto;
     transition: background 0.2s, transform 0.2s;
     clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
   }
@@ -163,7 +163,7 @@
     letter-spacing: 0.06em; text-transform: uppercase;
     color: var(--text); background: transparent;
     border: 1px solid var(--border-hi); padding: 0.8rem 1.8rem;
-    text-decoration: none; cursor: none;
+    text-decoration: none; cursor: auto;
     transition: border-color 0.2s, color 0.2s;
   }
   .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
@@ -252,7 +252,7 @@
     display: flex; flex-direction: column; align-items: flex-start;
     gap: 1rem; position: relative; overflow: hidden;
     transition: background 0.3s;
-    cursor: none;
+    cursor: auto;
   }
   .skill-tile::after {
     content: '';
@@ -284,7 +284,7 @@
     font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em;
     color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--border);
     transition: color 0.2s;
-    cursor: none;
+    cursor: auto;
   }
   .exp-nav-item.active, .exp-nav-item:hover { color: var(--accent); }
   .exp-nav-item.active { border-left: 2px solid var(--accent); padding-left: 1rem; }
@@ -307,7 +307,7 @@
   .filter-chip {
     font-family: var(--font-mono); font-size: 0.7rem;
     letter-spacing: 0.06em; text-transform: uppercase;
-    padding: 0.45rem 1rem; cursor: none;
+    padding: 0.45rem 1rem; cursor: auto;
     border: 1px solid var(--border-hi); color: var(--muted);
     background: transparent; transition: all 0.2s;
   }
@@ -319,7 +319,7 @@
   .cert-tile {
     background: var(--bg2); padding: 2rem;
     display: flex; flex-direction: column;
-    transition: background 0.2s; cursor: none; position: relative; overflow: hidden;
+    transition: background 0.2s; cursor: auto; position: relative; overflow: hidden;
   }
   .cert-tile:hover { background: var(--bg3); }
   .cert-logo { margin-bottom: 1.5rem; height: 28px; display: flex; align-items: center; }
@@ -374,7 +374,7 @@
     border: 1px solid var(--border-hi); display: none;
     align-items: center; justify-content: center;
     color: var(--text); text-decoration: none; font-size: 1.2rem;
-    cursor: none; transition: border-color 0.2s, color 0.2s;
+    cursor: auto; transition: border-color 0.2s, color 0.2s;
     clip-path: polygon(8px 0%, 100% 0%, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0% 100%, 0% 8px);
   }
   #btt:hover { border-color: var(--accent); color: var(--accent); }
@@ -413,12 +413,10 @@
     .nav-links li:last-child { display: none; }
   }
 </style>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="site-navigation.css">
 </head>
 <body>
-
-<div id="cursor"></div>
-<div id="cursor-trail"></div>
 
 <nav class="site-nav" aria-label="Site navigation">
   <a class="site-brand" href="index.html">Bot Craft Labs</a>
@@ -428,6 +426,7 @@
     <a href="resume-builder.html">Resume Builder</a>
     <a href="linkedin-qa.html">LinkedIn Q&amp;A</a>
   </div>
+  <button type="button" class="theme-toggle" aria-pressed="true" hidden>Dark mode</button>
 </nav>
 
 <main>
@@ -445,20 +444,7 @@
           <div class="hero-cta-row">
             <a href="#contact" class="btn-primary">Get in Touch</a>
             <a href="#projects" class="btn-ghost">View Projects</a>
-          </div>
-          <div class="stats-row">
-            <div class="stat-item">
-              <div class="stat-num">7<span>+</span></div>
-              <div class="stat-label">Years in IT</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-num">8</div>
-              <div class="stat-label">Credentials earned</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-num">3</div>
-              <div class="stat-label">Employers</div>
-            </div>
+            <a href="#certifications" class="btn-ghost">Certifications</a>
           </div>
         </div>
         <div class="hero-avatar-wrap">
@@ -589,13 +575,21 @@
     <div class="container fade-in">
       <div class="section-eyebrow">Credentials</div>
       <h2>Certifications</h2>
-      <div class="filter-row" id="filterRow">
+      <article class="spotlight cert-spotlight">
+        <span>Featured credential</span>
+        <h3>UiPath Automation Developer Professional</h3>
+        <p>Issued March 2026 · Valid through March 2029 · Credential ID 177498877</p>
+      </article>
+      <details class="more-credentials">
+        <summary>View other credentials</summary>
+        <div class="filter-row" id="filterRow">
         <button class="filter-chip active" aria-pressed="true" data-filter="All">All</button>
         <button class="filter-chip" aria-pressed="false" data-filter="UiPath">UiPath</button>
         <button class="filter-chip" aria-pressed="false" data-filter="Blueprint">Blueprint</button>
         <button class="filter-chip" aria-pressed="false" data-filter="Microsoft">Microsoft</button>
       </div>
-      <div class="certs-grid" id="certsGrid" aria-live="polite"></div>
+        <div class="certs-grid" id="certsGrid" aria-live="polite"></div>
+      </details>
       <p><a href="https://www.linkedin.com/in/chaitanya-d-409539139/">View credentials on LinkedIn</a></p>
     </div>
   </section>
@@ -605,7 +599,7 @@
     <div class="container">
       <h2 id="projects-title">Selected automation projects</h2>
       <div class="project-grid">
-        <article class="project featured">
+        <article class="project featured" id="chargeback-project">
           <p class="eyebrow">Agentic automation</p>
           <h3>Chargeback reconciliation</h3>
           <p>I automated CSV extraction and built a rule-based .NET comparison to flag discrepancies. A UiPath Agent used Batch Transform to explain the differences and recommend corrective actions. I built an HTML dashboard integrated with Action Center so the business team could review the results.</p>
@@ -679,23 +673,6 @@
 
 <script>
 (function(){
-  // Cursor
-  const cur = document.getElementById('cursor');
-  const trail = document.getElementById('cursor-trail');
-  let tx = 0, ty = 0;
-  document.addEventListener('mousemove', e => {
-    cur.style.left = e.clientX + 'px';
-    cur.style.top = e.clientY + 'px';
-    setTimeout(() => {
-      trail.style.left = e.clientX + 'px';
-      trail.style.top = e.clientY + 'px';
-    }, 80);
-  });
-  document.querySelectorAll('a, button, .skill-tile, .cert-tile').forEach(el => {
-    el.addEventListener('mouseenter', () => cur.classList.add('hovering'));
-    el.addEventListener('mouseleave', () => cur.classList.remove('hovering'));
-  });
-
   // Back to top
   const btt = document.getElementById('btt');
   window.addEventListener('scroll', () => {
@@ -726,7 +703,6 @@
 
   // Certifications
   const certs = [
-    { name: "UiPath Certified Professional Automation Developer Professional", issued: "Mar 2026", expires: "Mar 2029", id: "177498877", category: "UiPath", status: "valid" },
     { name: "UiPath Certified Professional Test Automation Engineer", issued: "Mar 2025", expires: "Mar 2028", id: "137766777", category: "UiPath", status: "valid" },
     { name: "UiPath Certified Professional Specialized AI", issued: "Oct 2024", expires: "Oct 2027", id: "118990938", category: "UiPath", status: "valid" },
     { name: "UiPath Specialized AI Associate", issued: "Oct 2024", expires: "Oct 2026", id: "117592886", category: "UiPath", status: "expired" },
